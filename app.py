@@ -15,6 +15,10 @@ if "music_on" not in st.session_state:
     st.session_state.music_on = False
 if "love_live" not in st.session_state:
     st.session_state.love_live = False
+if "show_surprise" not in st.session_state:
+    st.session_state.show_surprise = False
+if "show_promise" not in st.session_state:
+    st.session_state.show_promise = False
 
 THEMES = {
     "Soft Romantic": {
@@ -61,6 +65,24 @@ st.markdown(
     <style>
     .stApp {{
         background: {t["bg"]};
+    }}
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricValue"],
+    .stRadio label,
+    .stRadio div {{
+        color: {t["accent"]} !important;
+    }}
+    .note-box {{
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid {t["border"]};
+        border-radius: 18px;
+        padding: 18px 20px;
+        color: {t["text"]};
+        font-size: 1.05rem;
+        line-height: 1.7;
+        text-align: center;
+        box-shadow: 0 10px 24px {t["glow"]};
+        margin-top: 12px;
     }}
     </style>
     """,
@@ -197,7 +219,7 @@ components.html(
     height=430,
 )
 
-if st.button("💌 Live I Love You Glow On/Off", use_container_width=True):
+if st.button("💌 Baccha yahaa click krna", use_container_width=True):
     st.session_state.love_live = not st.session_state.love_live
     st.rerun()
 
@@ -209,15 +231,27 @@ m2.metric("Hug Counter 🫂", st.session_state.hug_count)
 
 b1, b2 = st.columns(2)
 with b1:
-    if st.button("Maaf kar diya 🥺💖", use_container_width=True):
+    if st.button("🎁 betuu aapke liye ek surprise hai", use_container_width=True):
         st.session_state.forgive_count += 1
+        st.session_state.show_surprise = True
         st.session_state.love_live = True
         if theme_name == "Playful":
             st.balloons()
         else:
             st.snow()
-        st.success("I Love You Mera Baccha ❤️ Happy New Year 2027! ✨")
 with b2:
-    if st.button("Ek tight hug 🫂", use_container_width=True):
+    if st.button("🫂 ek baat kehni betaa aapko", use_container_width=True):
         st.session_state.hug_count += 1
-        st.info("Warm hug received! Sab theek ho jayega 🫂✨")
+        st.session_state.show_promise = True
+
+if st.session_state.show_surprise:
+    st.markdown(
+        '<div class="note-box">🎁 <strong>Surprise:</strong> Happy New Year 2027 Mera Baccha! Aapke liye dil se I Love You 💖✨</div>',
+        unsafe_allow_html=True,
+    )
+
+if st.session_state.show_promise:
+    st.markdown(
+        '<div class="note-box">🫂 me sab thik kar dunga mera baccha, bharosa rakhna. Aapka Betaa aapko is saal bahut kuch krke dikhayega.</div>',
+        unsafe_allow_html=True,
+    )
