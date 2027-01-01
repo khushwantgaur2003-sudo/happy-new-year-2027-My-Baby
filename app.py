@@ -209,7 +209,6 @@ components.html(
     """,
     height=550,
 )
-)
 
 if st.session_state.love_live:
     st.markdown(
