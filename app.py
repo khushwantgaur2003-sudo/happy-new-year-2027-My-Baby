@@ -139,8 +139,8 @@ heart_count = 26 if st.session_state.love_live else 10
 
 components.html(
     f"""
-    <div id="scene" style="perspective: 1100px; padding: 14px 8px; position: relative; overflow: hidden;">
-        <div id="hearts-layer" style="position: absolute; inset: 0; pointer-events: none; z-index: 1;"></div>
+    <div id="scene" style="perspective: 1100px; padding: 10px 4px; position: relative; overflow: visible;">
+        <div id="hearts-layer" style="position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;"></div>
         <div id="card3d" style="
             position: relative;
             z-index: 2;
@@ -148,18 +148,19 @@ components.html(
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.94);
             border: 1.5px solid {t["border"]};
-            border-radius: 26px;
-            padding: 38px 28px;
+            border-radius: 24px;
+            padding: 28px 20px;
             text-align: center;
             box-shadow: 0 20px 45px {t["glow"]};
             transform-style: preserve-3d;
             transition: transform 0.18s ease-out;
             font-family: 'Segoe UI', Arial, sans-serif;
+            box-sizing: border-box;
         ">
-            <div style="transform: translateZ(34px); font-size: 30px; font-weight: 800; color: {t["accent"]}; line-height: 1.3; margin-bottom: 14px;">
+            <div style="transform: translateZ(24px); font-size: 24px; font-weight: 800; color: {t["accent"]}; line-height: 1.28; margin-bottom: 12px;">
                 Happy New Year 2027<br>Mera Rakhi Betuuu 🥺🫂
             </div>
-            <div style="transform: translateZ(20px); font-size: 16.5px; line-height: 1.8; color: {t["text"]}; margin-bottom: 10px;">
+            <div style="transform: translateZ(14px); font-size: 15px; line-height: 1.72; color: {t["text"]}; margin-bottom: 6px;">
                 I know that I am not perfect...😔 I end up making quite a few mistakes.<br>
                 For all the mistakes I have made so far—I am sorry, Mera Baccha🥺.<br><br>
                 <strong>Please, forgive My Mistakes.</strong>
@@ -182,7 +183,7 @@ components.html(
             const rect = scene.getBoundingClientRect();
             const nx = (x - rect.left) / rect.width - 0.5;
             const ny = (y - rect.top) / rect.height - 0.5;
-            card.style.transform = `rotateY(${{nx * 18}}deg) rotateX(${{-ny * 16}}deg)`;
+            card.style.transform = `rotateY(${{nx * 14}}deg) rotateX(${{-ny * 12}}deg)`;
         }}
         scene.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
         scene.addEventListener('touchmove', (e) => {{
@@ -199,14 +200,15 @@ components.html(
             const el = document.createElement('div');
             el.textContent = symbols[i % symbols.length];
             el.style.position = 'absolute';
-            el.style.left = (Math.random() * 94) + '%';
-            el.style.fontSize = (18 + Math.random() * 18) + 'px';
+            el.style.left = (Math.random() * 92) + '%';
+            el.style.fontSize = (16 + Math.random() * 14) + 'px';
             el.style.animation = `floatHeart ${{4.5 + Math.random() * 4.5}}s linear ${{Math.random() * 3}}s infinite`;
             layer.appendChild(el);
         }}
     </script>
     """,
-    height=370,
+    height=550,
+)
 )
 
 if st.session_state.love_live:
