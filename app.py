@@ -254,3 +254,8 @@ if st.session_state.show_promise:
         '<div class="note-box">🫂 me sab thik kar dunga mera baccha, bharosa rakhna. Aapka Betaa aapko is saal bahut kuch krke dikhayega.</div>',
         unsafe_allow_html=True,
     )
+    st.caption("📱 iPhone / WhatsApp mein agar view ya audio me dikkat aaye to 'Open in Safari' se khol lein.")
+st.markdown(
+    '<div class="note-box" style="margin-top: 16px;">✨ <strong>Forever Yours:</strong> Naye saal ki har subah aapke saath ho, Mera Rakhi Betuuu ❤️</div>',
+    unsafe_allow_html=True,
+)
