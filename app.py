@@ -72,6 +72,18 @@ st.markdown(
     .stRadio div {{
         color: {t["accent"]} !important;
     }}
+    .love-banner {{
+        margin: 10px auto 14px auto;
+        max-width: 560px;
+        padding: 16px 20px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #ff4d6d, #ff85a1, #ff4d6d);
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        text-align: center;
+        box-shadow: 0 10px 28px rgba(255, 77, 109, 0.35);
+    }}
     .note-box {{
         background: rgba(255, 255, 255, 0.92);
         border: 1.5px solid {t["border"]};
@@ -123,12 +135,12 @@ if st.session_state.music_on:
         height=0,
     )
 
-love_banner_display = "block" if st.session_state.love_live else "none"
+heart_count = 26 if st.session_state.love_live else 10
 
 components.html(
     f"""
     <div id="scene" style="perspective: 1100px; padding: 14px 8px; position: relative; overflow: hidden;">
-        <div id="hearts-layer" style="position: fixed; inset: 0; pointer-events: none; z-index: 1;"></div>
+        <div id="hearts-layer" style="position: absolute; inset: 0; pointer-events: none; z-index: 1;"></div>
         <div id="card3d" style="
             position: relative;
             z-index: 2;
@@ -147,41 +159,19 @@ components.html(
             <div style="transform: translateZ(34px); font-size: 30px; font-weight: 800; color: {t["accent"]}; line-height: 1.3; margin-bottom: 14px;">
                 Happy New Year 2027<br>Mera Rakhi Betuuu 🥺🫂
             </div>
-            <div style="transform: translateZ(20px); font-size: 16.5px; line-height: 1.8; color: {t["text"]}; margin-bottom: 18px;">
+            <div style="transform: translateZ(20px); font-size: 16.5px; line-height: 1.8; color: {t["text"]}; margin-bottom: 10px;">
                 I know that I am not perfect...😔 I end up making quite a few mistakes.<br>
                 For all the mistakes I have made so far—I am sorry, Mera Baccha🥺.<br><br>
                 <strong>Please, forgive My Mistakes.</strong>
-            </div>
-            <div id="love-box" style="
-                display: {love_banner_display};
-                transform: translateZ(48px);
-                margin-top: 14px;
-                padding: 14px 18px;
-                border-radius: 18px;
-                background: linear-gradient(120deg, #ff4d6d, #ff85a1, #ff4d6d);
-                background-size: 200% 200%;
-                animation: pulseGlow 2.4s ease infinite;
-                color: #ffffff;
-                font-size: 22px;
-                font-weight: 800;
-                letter-spacing: 0.4px;
-                box-shadow: 0 10px 28px rgba(255, 77, 109, 0.38);
-            ">
-                💖 I Love You, Mera Rakhi Betuuu 💖
             </div>
         </div>
     </div>
 
     <style>
-        @keyframes pulseGlow {{
-            0% {{ background-position: 0% 50%; transform: translateZ(48px) scale(1); }}
-            50% {{ background-position: 100% 50%; transform: translateZ(56px) scale(1.03); }}
-            100% {{ background-position: 0% 50%; transform: translateZ(48px) scale(1); }}
-        }}
         @keyframes floatHeart {{
-            0% {{ transform: translateY(100vh) scale(0.7) rotate(0deg); opacity: 0; }}
+            0% {{ transform: translateY(100%) scale(0.7) rotate(0deg); opacity: 0; }}
             20% {{ opacity: 0.9; }}
-            100% {{ transform: translateY(-15vh) scale(1.25) rotate(22deg); opacity: 0; }}
+            100% {{ transform: translateY(-25%) scale(1.25) rotate(22deg); opacity: 0; }}
         }}
     </style>
 
@@ -204,7 +194,7 @@ components.html(
 
         const layer = document.getElementById('hearts-layer');
         const symbols = ['💖', '💗', '🫂', '✨', '💕'];
-        const total = {26 if st.session_state.love_live else 10};
+        const total = {heart_count};
         for (let i = 0; i < total; i++) {{
             const el = document.createElement('div');
             el.textContent = symbols[i % symbols.length];
@@ -216,11 +206,18 @@ components.html(
         }}
     </script>
     """,
-    height=430,
+    height=370,
 )
+
+if st.session_state.love_live:
+    st.markdown(
+        '<div class="love-banner">💖 I Love You, Mera Rakhi Betuuu 💖</div>',
+        unsafe_allow_html=True,
+    )
 
 if st.button("💌 Baccha yahaa click krna", use_container_width=True):
     st.session_state.love_live = not st.session_state.love_live
+    st.toast("I Love You glow toggled 💖" if st.session_state.love_live else "Glow off")
     st.rerun()
 
 st.write("")
@@ -239,10 +236,12 @@ with b1:
             st.balloons()
         else:
             st.snow()
+        st.rerun()
 with b2:
     if st.button("🫂 ek baat kehni betaa aapko", use_container_width=True):
         st.session_state.hug_count += 1
         st.session_state.show_promise = True
+        st.rerun()
 
 if st.session_state.show_surprise:
     st.markdown(
