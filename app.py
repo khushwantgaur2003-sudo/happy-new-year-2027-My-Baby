@@ -163,4 +163,3 @@ with b2:
     if st.button("Ek tight hug 🫂", use_container_width=True):
         st.session_state.hug_count += 1
         st.info("Warm hug received! Sab theek ho jayega 🫂✨")
-        requirements.txt: streamlit
